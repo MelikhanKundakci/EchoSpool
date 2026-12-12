@@ -86,17 +86,13 @@ jobs:
             dist/EchoSpool-${{ env.VERSION }}.zip
             dist/checksums.txt
 
-      - name: Checkout Homebrew Tap (MelikhanKundakci/homebrew-tap)
+      - name: Update Homebrew Cask (MelikhanKundakci/homebrew-tap)
         if: steps.check_secrets.outputs.has_tap_token == 'true'
-        uses: actions/checkout@v4
-        with:
-          repository: MelikhanKundakci/homebrew-tap
-          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
-          path: homebrew-tap
-
-      - name: Update Homebrew Cask
-        if: steps.check_secrets.outputs.has_tap_token == 'true'
+        env:
+          TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
         run: |
+          rm -rf homebrew-tap
+          git clone --depth=1 "https://x-access-token:${TAP_TOKEN}@github.com/MelikhanKundakci/homebrew-tap.git" homebrew-tap
           ./Scripts/generate-cask.sh "${VERSION}" "${SHA256}" "homebrew-tap/Casks/echospool.rb"
           cd homebrew-tap
           git config user.name "github-actions[bot]"
@@ -108,3 +104,5 @@ jobs:
           else
             echo "Cask already up to date."
           fi
+          cd ..
+          rm -rf homebrew-tap
