@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" fill="none">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1280" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#0B1120"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="120" y1="160" x2="360" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#cardBg)"/>
+  <circle cx="240" cy="320" r="240" fill="#2DD4BF" fill-opacity="0.06"/>
+  <circle cx="1040" cy="240" r="260" fill="#6366F1" fill-opacity="0.08"/>
+  <rect x="110" y="190" width="240" height="240" rx="54" fill="#111827" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="3"/>
+  <path d="M 157 330 A 76 76 0 1 0 190 245" stroke="url(#accent)" stroke-width="18" stroke-linecap="round"/>
+  <rect x="195" y="294" width="11" height="32" rx="5.5" fill="#99F6E4"/>
+  <rect x="212" y="282" width="11" height="56" rx="5.5" fill="#E0F2FE"/>
+  <rect x="229" y="270" width="11" height="80" rx="5.5" fill="#FFFFFF"/>
+  <rect x="246" y="282" width="11" height="56" rx="5.5" fill="#E0F2FE"/>
+  <rect x="263" y="294" width="11" height="32" rx="5.5" fill="#A5B4FC"/>
+  <text x="410" y="275" fill="#F8FAFC" font-family="SF Pro Display, -apple-system, Helvetica, sans-serif" font-size="76" font-weight="700">EchoSpool</text>
+  <text x="410" y="338" fill="#94A3B8" font-family="SF Pro Text, -apple-system, Helvetica, sans-serif" font-size="30" font-weight="500">ShadowPlay for Mac Audio</text>
+  <text x="410" y="395" fill="#CBD5E1" font-family="SF Pro Text, -apple-system, Helvetica, sans-serif" font-size="24">Per-app rolling RAM buffers • Instant WhisperKit rewind • 0 bytes on disk</text>
+  <rect x="410" y="438" width="160" height="38" rx="19" fill="#2DD4BF" fill-opacity="0.14" stroke="#2DD4BF" stroke-opacity="0.35"/>
+  <text x="434" y="463" fill="#5EEAD4" font-family="SF Mono, monospace" font-size="16" font-weight="600">macOS 14.2+</text>
+  <rect x="588" y="438" width="180" height="38" rx="19" fill="#6366F1" fill-opacity="0.16" stroke="#6366F1" stroke-opacity="0.4"/>
+  <text x="614" y="463" fill="#A5B4FC" font-family="SF Mono, monospace" font-size="16" font-weight="600">Core Audio Tap</text>
+  <rect x="786" y="438" width="210" height="38" rx="19" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.35"/>
+  <text x="812" y="463" fill="#7DD3FC" font-family="SF Mono, monospace" font-size="16" font-weight="600">Local WhisperKit</text>
+</svg>

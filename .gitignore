@@ -1,0 +1,24 @@
+# Xcode
+*.xcodeproj
+*.xcworkspace
+DerivedData/
+build/
+dist/
+.build/
+*.xcarchive
+*.ipa
+*.zip
+*.dSYM.zip
+*.dSYM
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*~
+
+# SwiftPM / XcodeGen
+.swiftpm/
+Package.resolved
+xcuserdata/

@@ -1,0 +1,4 @@
+module CEchoSpoolRT {
+    header "EchoSpoolSPSC.h"
+    export *
+}
