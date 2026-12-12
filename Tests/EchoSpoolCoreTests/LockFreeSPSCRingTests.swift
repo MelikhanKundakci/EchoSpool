@@ -39,12 +39,14 @@ final class LockFreeSPSCRingTests: XCTestCase {
             var idx = 0
             while idx < totalCount {
                 let batchSize = min(128, totalCount - idx)
+                let freeSpace = ring.capacity - ring.availableRead
+                if freeSpace < batchSize {
+                    Thread.sleep(forTimeInterval: 0.0001)
+                    continue
+                }
                 let chunk = (0..<batchSize).map { Float(idx + $0) }
                 let written = ring.write(chunk)
                 idx += written
-                if written == 0 {
-                    Thread.sleep(forTimeInterval: 0.0001)
-                }
             }
             producerDone.fulfill()
         }
