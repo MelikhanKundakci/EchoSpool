@@ -29,8 +29,8 @@ cask "echospool" do
   caveats <<~EOS
     EchoSpool is ad-hoc signed without Apple notarization.
 
-    If macOS blocks the first launch, install with `--no-quarantine`
-    or remove quarantine once:
+    If macOS blocks the first launch, right-click the app and choose
+    "Open", or remove quarantine once:
       xattr -cr /Applications/EchoSpool.app
   EOS
 end

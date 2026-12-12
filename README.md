@@ -80,7 +80,8 @@ All rolling buffers are stored internally as **16,000 Hz, Mono, 32-bit Float PCM
 
 ```bash
 brew tap MelikhanKundakci/tap
-brew install --cask --no-quarantine echospool
+brew install --cask echospool
+xattr -cr /Applications/EchoSpool.app
 ```
 
 ### Direct Download
