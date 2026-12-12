@@ -17,28 +17,42 @@ jobs:
       - name: Checkout EchoSpool
         uses: actions/checkout@v4
 
+      - name: Check optional secrets
+        id: check_secrets
+        env:
+          TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+        run: |
+          if [[ -n "$TAP_TOKEN" ]]; then
+            echo "has_tap_token=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_tap_token=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Install XcodeGen
         run: brew install xcodegen
 
       - name: Import Developer ID Certificate (if configured)
-        if: ${{ secrets.DEVELOPER_ID_CERT_P12 != '' && secrets.DEVELOPER_ID_CERT_PASSWORD != '' }}
         env:
           CERT_P12_BASE64: ${{ secrets.DEVELOPER_ID_CERT_P12 }}
           CERT_PASSWORD: ${{ secrets.DEVELOPER_ID_CERT_PASSWORD }}
         run: |
-          KEYCHAIN_PATH="$RUNNER_TEMP/build.keychain-db"
-          KEYCHAIN_PASS="$(openssl rand -hex 16)"
-          security create-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
-          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
-          security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          if [[ -n "$CERT_P12_BASE64" && -n "$CERT_PASSWORD" ]]; then
+            KEYCHAIN_PATH="$RUNNER_TEMP/build.keychain-db"
+            KEYCHAIN_PASS="$(openssl rand -hex 16)"
+            security create-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+            security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+            security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
 
-          echo "$CERT_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/cert.p12"
-          security import "$RUNNER_TEMP/cert.p12" -P "$CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
-          security list-keychain -d user -s "$KEYCHAIN_PATH" login.keychain-db
-          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+            echo "$CERT_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+            security import "$RUNNER_TEMP/cert.p12" -P "$CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+            security list-keychain -d user -s "$KEYCHAIN_PATH" login.keychain-db
+            security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
 
-          IDENTITY=$(security find-identity -v -p codesigning "$KEYCHAIN_PATH" | awk -F'"' '/Developer ID Application/{print $2; exit}')
-          echo "SIGNING_IDENTITY=$IDENTITY" >> "$GITHUB_ENV"
+            IDENTITY=$(security find-identity -v -p codesigning "$KEYCHAIN_PATH" | awk -F'"' '/Developer ID Application/{print $2; exit}')
+            echo "SIGNING_IDENTITY=$IDENTITY" >> "$GITHUB_ENV"
+          else
+            echo "No Developer ID certificate configured; using ad-hoc signing."
+          fi
 
       - name: Run Unit Tests
         run: |
@@ -73,7 +87,7 @@ jobs:
             dist/checksums.txt
 
       - name: Checkout Homebrew Tap (MelikhanKundakci/homebrew-tap)
-        if: ${{ secrets.HOMEBREW_TAP_TOKEN != '' }}
+        if: steps.check_secrets.outputs.has_tap_token == 'true'
         uses: actions/checkout@v4
         with:
           repository: MelikhanKundakci/homebrew-tap
@@ -81,7 +95,7 @@ jobs:
           path: homebrew-tap
 
       - name: Update Homebrew Cask
-        if: ${{ secrets.HOMEBREW_TAP_TOKEN != '' }}
+        if: steps.check_secrets.outputs.has_tap_token == 'true'
         run: |
           ./Scripts/generate-cask.sh "${VERSION}" "${SHA256}" "homebrew-tap/Casks/echospool.rb"
           cd homebrew-tap
